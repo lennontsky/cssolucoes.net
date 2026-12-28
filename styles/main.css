@@ -1220,6 +1220,14 @@ pre {
   flex-shrink: 0;
 }
 
+.footer-kindness {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.03em;
+}
+
 /* Fixed bottom interactive terminal bar + output drawer */
 .terminal-dock {
   position: fixed;
@@ -1354,31 +1362,6 @@ pre {
 
 .terminal-input::placeholder {
   color: var(--fg-dim);
-}
-
-.terminal-sparkle-btn {
-  color: var(--fg-dim);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.1rem 0.42rem;
-  font-size: 0.76rem;
-  opacity: 0.7;
-  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease, text-shadow 150ms ease;
-}
-
-.terminal-sparkle-btn:hover,
-.terminal-sparkle-btn:focus-visible {
-  color: var(--fg);
-  border-color: var(--border-strong);
-  opacity: 1;
-}
-
-.terminal-sparkle-btn.is-active {
-  color: #f2cc60;
-  background: var(--accent-bg);
-  border-color: rgba(63, 185, 80, 0.55);
-  opacity: 1;
-  text-shadow: 0 0 8px rgba(242, 204, 96, 0.75);
 }
 
 .terminal-help-btn {
