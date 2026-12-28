@@ -976,6 +976,11 @@ pre {
   word-break: break-word;
 }
 
+.contact-sep {
+  color: var(--fg-dim);
+  margin: 0 0.35rem;
+}
+
 /* Bio & nickname */
 .whoami-nick {
   color: var(--fg-dim);
@@ -1401,10 +1406,82 @@ pre {
 @media (max-width: 639px) {
   html {
     font-size: 14.5px;
+    scroll-padding-top: calc(var(--topbar-height) + 18px);
   }
 
   .statusbar-inner {
-    padding: 0.4rem 0.9rem;
+    padding: 0.4rem 0.75rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .statusbar-inner nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  }
+
+  .statusbar-inner nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-list {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding-right: 1rem;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 0.14rem 0.3rem;
+  }
+
+  .lang-toggle {
+    flex-shrink: 0;
+  }
+
+  .tui-box-title {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.35rem 0.65rem;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .case-box .tui-box-title,
+  #case-production .tui-box-title {
+    flex-wrap: nowrap;
+  }
+
+  .case-box .tui-box-title > span:last-child,
+  #case-production .tui-box-title > span:last-child {
+    flex-shrink: 0;
+  }
+
+  .case-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .case-link-sep {
+    display: none;
+  }
+
+  .contact-multi {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .contact-sep {
+    display: none;
   }
 
   .page-shell {
