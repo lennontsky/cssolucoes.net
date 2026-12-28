@@ -609,10 +609,10 @@
             <dd>${renderLink("email")}</dd>
 
             <dt>${escapeHtml(c.contact.claraLabel)}</dt>
-            <dd>${renderLink("linkedinClara")} <span class="stack-sep" aria-hidden="true">·</span> ${renderLink("emailClara")}</dd>
+            <dd class="contact-multi">${renderLink("linkedinClara")} <span class="contact-sep" aria-hidden="true">·</span> ${renderLink("emailClara")}</dd>
 
             <dt>${escapeHtml(c.contact.stellaLabel)}</dt>
-            <dd>${renderLink("linkedinStella")} <span class="stack-sep" aria-hidden="true">·</span> ${renderLink("emailStella")}</dd>
+            <dd class="contact-multi">${renderLink("linkedinStella")} <span class="contact-sep" aria-hidden="true">·</span> ${renderLink("emailStella")}</dd>
 
             <dt>${escapeHtml(c.contact.githubLabel)}</dt>
             <dd>${renderLink("github")}</dd>
@@ -624,9 +624,20 @@
 
   function updateActiveNav(sectionId) {
     currentSection = sectionId;
+    let activeEl = null;
     document.querySelectorAll(".nav-link").forEach((el) => {
-      el.classList.toggle("is-active", el.dataset.section === sectionId);
+      const match = el.dataset.section === sectionId;
+      el.classList.toggle("is-active", match);
+      if (match) activeEl = el;
     });
+
+    if (activeEl) {
+      const nav = activeEl.closest("nav");
+      if (nav && nav.scrollWidth > nav.clientWidth + 4) {
+        const targetLeft = Math.max(0, activeEl.offsetLeft - (nav.clientWidth - activeEl.offsetWidth) / 2);
+        nav.scrollTo({ left: targetLeft, behavior: "smooth" });
+      }
+    }
   }
 
   function setupObserver() {

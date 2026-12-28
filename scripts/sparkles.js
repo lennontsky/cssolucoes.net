@@ -5,6 +5,8 @@
   const MAX_PARTICLES = 90;
   const MOVE_THROTTLE_MS = 18;
   const MOVE_MIN_DIST_SQ = 10 * 10;
+  const TOUCH_THROTTLE_MS = 34;
+  const TOUCH_MIN_DIST_SQ = 16 * 16;
   const IDLE_INTERVAL_MS = 120;
 
   let enabled = false;
@@ -14,10 +16,17 @@
   let lastMoveTime = 0;
   let lastX = -9999;
   let lastY = -9999;
+  let lastTouchTime = 0;
+  let lastTouchX = -9999;
+  let lastTouchY = -9999;
   let cursorX = -9999;
   let cursorY = -9999;
   let hasPointer = false;
   const listeners = new Set();
+
+  function hasFinePointer() {
+    return typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }
 
   function notify() {
     listeners.forEach((fn) => {
@@ -120,11 +129,35 @@
   }
 
   function onPointerDown(event) {
-    if (!enabled || event.pointerType === "touch") return;
+    if (!enabled) return;
+    if (event.pointerType === "touch") {
+      hasPointer = false;
+      burst(event.clientX, event.clientY, 10);
+      return;
+    }
     cursorX = event.clientX;
     cursorY = event.clientY;
     hasPointer = true;
     burst(event.clientX, event.clientY, 14);
+  }
+
+  function onTouchMove(event) {
+    if (!enabled || !event.touches || event.touches.length === 0) return;
+    const touch = event.touches[0];
+    const now = performance.now();
+    if (now - lastTouchTime < TOUCH_THROTTLE_MS) return;
+
+    const dx = touch.clientX - lastTouchX;
+    const dy = touch.clientY - lastTouchY;
+    if (dx * dx + dy * dy < TOUCH_MIN_DIST_SQ) return;
+
+    lastTouchTime = now;
+    lastTouchX = touch.clientX;
+    lastTouchY = touch.clientY;
+    spawnParticle(touch.clientX, touch.clientY, {
+      size: (12 + Math.random() * 6).toFixed(1),
+      duration: 720 + Math.round(Math.random() * 220)
+    });
   }
 
   function onPointerLeave() {
@@ -147,7 +180,7 @@
   }
 
   function enable(x, y) {
-    if (typeof x === "number" && typeof y === "number" && (x !== 0 || y !== 0)) {
+    if (hasFinePointer() && typeof x === "number" && typeof y === "number" && (x !== 0 || y !== 0)) {
       cursorX = x;
       cursorY = y;
       hasPointer = true;
@@ -157,6 +190,7 @@
     ensureLayer();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     document.addEventListener("mouseleave", onPointerLeave);
     window.addEventListener("blur", onPointerLeave);
     idleTimer = window.setInterval(onIdleTick, IDLE_INTERVAL_MS);
@@ -169,6 +203,7 @@
     enabled = false;
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("touchmove", onTouchMove);
     document.removeEventListener("mouseleave", onPointerLeave);
     window.removeEventListener("blur", onPointerLeave);
     if (idleTimer !== null) {
@@ -181,6 +216,8 @@
     layerEl = null;
     lastX = -9999;
     lastY = -9999;
+    lastTouchX = -9999;
+    lastTouchY = -9999;
     cursorX = -9999;
     cursorY = -9999;
     hasPointer = false;

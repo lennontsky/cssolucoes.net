@@ -524,7 +524,7 @@ window.PORTFOLIO_CONTENT = {
       langSwitched: "Idioma alterado para PT-BR.",
       invalidLang: "uso: lang | lang pt | lang en | lang fr",
       openedProject: "Aberto {name} → {url}",
-      sparkleOn: "✦ modo sparkle ativado — mova o mouse ou clique pela página. (digite 'sparkle' de novo para desligar)",
+      sparkleOn: "✦ modo sparkle ativado — mova o mouse, clique ou toque pela página. (digite 'sparkle' de novo para desligar)",
       sparkleOff: "modo sparkle desativado."
     }
   },
@@ -962,7 +962,7 @@ window.PORTFOLIO_CONTENT = {
       langSwitched: "Language set to EN.",
       invalidLang: "usage: lang | lang pt | lang en | lang fr",
       openedProject: "Opened {name} → {url}",
-      sparkleOn: "✦ sparkle mode enabled — move the mouse or click around the page. (type 'sparkle' again to turn off)",
+      sparkleOn: "✦ sparkle mode enabled — move the mouse, click, or tap around the page. (type 'sparkle' again to turn off)",
       sparkleOff: "sparkle mode disabled."
     }
   },
@@ -1399,7 +1399,7 @@ window.PORTFOLIO_CONTENT = {
       langSwitched: "Langue définie sur FR.",
       invalidLang: "usage : lang | lang pt | lang en | lang fr",
       openedProject: "Ouvert : {name} → {url}",
-      sparkleOn: "✦ mode sparkle activé — bougez la souris ou cliquez sur la page. (tapez 'sparkle' à nouveau pour désactiver)",
+      sparkleOn: "✦ mode sparkle activé — bougez la souris, cliquez ou touchez la page. (tapez 'sparkle' à nouveau pour désactiver)",
       sparkleOff: "mode sparkle désactivé."
     }
   }
