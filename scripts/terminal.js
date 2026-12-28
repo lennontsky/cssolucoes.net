@@ -11,7 +11,6 @@
   const promptLabel = document.getElementById("terminal-prompt");
   const clearBtn = document.getElementById("terminal-clear-btn");
   const closeBtn = document.getElementById("terminal-close-btn");
-  const sparkleBtn = document.getElementById("terminal-sparkle-btn");
   const helpBtn = document.getElementById("terminal-help-btn");
 
   const promptText = `${app.getMeta().promptUser}:~$`;
@@ -440,12 +439,6 @@
     input.focus();
   });
 
-  function syncSparkleButton(isOn) {
-    if (!sparkleBtn) return;
-    sparkleBtn.classList.toggle("is-active", Boolean(isOn));
-    sparkleBtn.setAttribute("aria-pressed", String(Boolean(isOn)));
-  }
-
   function triggerSparkleFromUi(event, fallbackEl) {
     let x = event && event.clientX ? event.clientX : 0;
     let y = event && event.clientY ? event.clientY : 0;
@@ -455,17 +448,6 @@
       y = rect.top + rect.height * 0.5;
     }
     runSparkle("sparkle", "", { x, y });
-  }
-
-  if (window.PortfolioSparkles) {
-    window.PortfolioSparkles.onChange(syncSparkleButton);
-    syncSparkleButton(window.PortfolioSparkles.isEnabled());
-  }
-
-  if (sparkleBtn) {
-    sparkleBtn.addEventListener("click", (event) => {
-      triggerSparkleFromUi(event, sparkleBtn);
-    });
   }
 
   document.addEventListener("click", (event) => {

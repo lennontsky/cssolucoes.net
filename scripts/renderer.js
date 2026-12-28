@@ -103,10 +103,6 @@
     document.getElementById("terminal-input").placeholder = c.ui.promptHint;
     document.getElementById("terminal-clear-btn").textContent = c.ui.clearDrawer;
     document.getElementById("terminal-close-btn").textContent = c.ui.closeDrawer;
-    const sparkleBtn = document.getElementById("terminal-sparkle-btn");
-    if (sparkleBtn && c.ui.sparkleToggleLabel) {
-      sparkleBtn.setAttribute("aria-label", c.ui.sparkleToggleLabel);
-    }
   }
 
   function renderRainbowAscii(text) {
