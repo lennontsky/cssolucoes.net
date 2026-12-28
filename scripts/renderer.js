@@ -103,6 +103,10 @@
     document.getElementById("terminal-input").placeholder = c.ui.promptHint;
     document.getElementById("terminal-clear-btn").textContent = c.ui.clearDrawer;
     document.getElementById("terminal-close-btn").textContent = c.ui.closeDrawer;
+    const sparkleBtn = document.getElementById("terminal-sparkle-btn");
+    if (sparkleBtn && c.ui.sparkleToggleLabel) {
+      sparkleBtn.setAttribute("aria-label", c.ui.sparkleToggleLabel);
+    }
   }
 
   function renderRainbowAscii(text) {
@@ -150,8 +154,8 @@
 
       <div class="ascii-wrap">
         <h1 class="sr-only">${escapeHtml(c.cs.title)} — ${escapeHtml(c.cs.tagline)}</h1>
-        <pre class="ascii-banner ascii-desktop" aria-hidden="true">${renderRainbowAscii(meta.asciiDesktop)}</pre>
-        <pre class="ascii-banner ascii-mobile" aria-hidden="true">${renderRainbowAscii(meta.asciiMobile)}</pre>
+        <pre class="ascii-banner ascii-desktop" data-sparkle-trigger="true" title="✦ sparkle" aria-hidden="true">${renderRainbowAscii(meta.asciiDesktop)}</pre>
+        <pre class="ascii-banner ascii-mobile" data-sparkle-trigger="true" title="✦ sparkle" aria-hidden="true">${renderRainbowAscii(meta.asciiMobile)}</pre>
       </div>
 
       <div class="cs-box">

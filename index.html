@@ -144,12 +144,21 @@
         placeholder="digite 'help' ou pressione '/'"
         aria-label="Campo de comando do terminal"
       >
+      <button
+        type="button"
+        class="terminal-sparkle-btn"
+        id="terminal-sparkle-btn"
+        aria-pressed="false"
+        aria-label="Alternar modo sparkle"
+        title="sparkle"
+      >✦</button>
       <button type="button" class="terminal-help-btn" id="terminal-help-btn">help</button>
     </form>
   </aside>
 
   <script src="data/content.js"></script>
   <script src="scripts/renderer.js"></script>
+  <script src="scripts/sparkles.js"></script>
   <script src="scripts/terminal.js"></script>
 </body>
 </html>

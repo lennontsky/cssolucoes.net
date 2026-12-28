@@ -11,6 +11,7 @@
   const promptLabel = document.getElementById("terminal-prompt");
   const clearBtn = document.getElementById("terminal-clear-btn");
   const closeBtn = document.getElementById("terminal-close-btn");
+  const sparkleBtn = document.getElementById("terminal-sparkle-btn");
   const helpBtn = document.getElementById("terminal-help-btn");
 
   const promptText = `${app.getMeta().promptUser}:~$`;
@@ -239,14 +240,47 @@
     appendEntry(cmdText, formatRows(rows));
   }
 
+  function pushHistory(cmdText) {
+    if (history[history.length - 1] !== cmdText) {
+      history.push(cmdText);
+    }
+    historyIndex = history.length;
+  }
+
+  function runSparkle(cmdText, arg, origin) {
+    const sparkles = window.PortfolioSparkles;
+    if (!sparkles) return;
+
+    pushHistory(cmdText);
+
+    let nextState;
+    if (arg === "on") {
+      nextState = true;
+    } else if (arg === "off") {
+      nextState = false;
+    } else {
+      nextState = !sparkles.isEnabled();
+    }
+
+    const t = app.getContent().terminal;
+    if (nextState) {
+      const rect = form.getBoundingClientRect();
+      const x = origin && origin.x ? origin.x : rect.left + rect.width * 0.5;
+      const y = origin && origin.y ? origin.y : rect.top - 12;
+      sparkles.enable(x, y);
+      sparkles.burst(x, y, 20);
+      appendEntry(cmdText, app.escapeHtml(t.sparkleOn));
+    } else {
+      sparkles.disable();
+      appendEntry(cmdText, app.escapeHtml(t.sparkleOff));
+    }
+  }
+
   function executeCommand(raw) {
     const trimmed = raw.trim();
     if (!trimmed) return;
 
-    if (history[history.length - 1] !== trimmed) {
-      history.push(trimmed);
-    }
-    historyIndex = history.length;
+    pushHistory(trimmed);
 
     const normalized = trimmed.toLowerCase();
     const parts = normalized.split(/\s+/);
@@ -314,6 +348,10 @@
     }
     if (first === "open" || first === "cat") {
       runOpenProject(trimmed, rest);
+      return;
+    }
+    if (first === "sparkle" || first === "sparkles" || first === "glitter") {
+      runSparkle(trimmed, parts[1] || "");
       return;
     }
     if (first === "lang") {
@@ -400,6 +438,41 @@
   helpBtn.addEventListener("click", () => {
     runHelp("help");
     input.focus();
+  });
+
+  function syncSparkleButton(isOn) {
+    if (!sparkleBtn) return;
+    sparkleBtn.classList.toggle("is-active", Boolean(isOn));
+    sparkleBtn.setAttribute("aria-pressed", String(Boolean(isOn)));
+  }
+
+  function triggerSparkleFromUi(event, fallbackEl) {
+    let x = event && event.clientX ? event.clientX : 0;
+    let y = event && event.clientY ? event.clientY : 0;
+    if ((!x && !y) && fallbackEl) {
+      const rect = fallbackEl.getBoundingClientRect();
+      x = rect.left + rect.width * 0.5;
+      y = rect.top + rect.height * 0.5;
+    }
+    runSparkle("sparkle", "", { x, y });
+  }
+
+  if (window.PortfolioSparkles) {
+    window.PortfolioSparkles.onChange(syncSparkleButton);
+    syncSparkleButton(window.PortfolioSparkles.isEnabled());
+  }
+
+  if (sparkleBtn) {
+    sparkleBtn.addEventListener("click", (event) => {
+      triggerSparkleFromUi(event, sparkleBtn);
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest('[data-sparkle-trigger="true"]');
+    if (trigger) {
+      triggerSparkleFromUi(event, trigger);
+    }
   });
 
   app.onPlaceholderClick((message) => {

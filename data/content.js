@@ -110,6 +110,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "digite 'help' ou pressione '/'",
       clearDrawer: "limpar",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Alternar modo sparkle",
       backToTop: "topo",
       footerNote: "cs@solucoes · HTML/CSS/JS puro · GitHub Pages",
       madeInBrazil: "Feito no Brasil",
@@ -457,7 +458,7 @@ window.PORTFOLIO_CONTENT = {
     stack: [
       {
         category: "Linguagens",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Arquitetura",
@@ -518,7 +519,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "uso: open <projeto>. Use 'projects' para ver os nomes.",
       langSwitched: "Idioma alterado para PT-BR.",
       invalidLang: "uso: lang | lang pt | lang en | lang fr",
-      openedProject: "Aberto {name} → {url}"
+      openedProject: "Aberto {name} → {url}",
+      sparkleOn: "✦ modo sparkle ativado — mova o mouse ou clique pela página. (digite 'sparkle' de novo para desligar)",
+      sparkleOff: "modo sparkle desativado."
     }
   },
 
@@ -545,6 +548,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "type 'help' or press '/'",
       clearDrawer: "clear",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Toggle sparkle mode",
       backToTop: "top",
       footerNote: "cs@solucoes · plain HTML/CSS/JS · GitHub Pages",
       madeInBrazil: "Made in Brazil",
@@ -892,7 +896,7 @@ window.PORTFOLIO_CONTENT = {
     stack: [
       {
         category: "Languages",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Architecture",
@@ -953,7 +957,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "usage: open <project>. Try 'projects' to see valid names.",
       langSwitched: "Language set to EN.",
       invalidLang: "usage: lang | lang pt | lang en | lang fr",
-      openedProject: "Opened {name} → {url}"
+      openedProject: "Opened {name} → {url}",
+      sparkleOn: "✦ sparkle mode enabled — move the mouse or click around the page. (type 'sparkle' again to turn off)",
+      sparkleOff: "sparkle mode disabled."
     }
   },
 
@@ -980,6 +986,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "tapez 'help' ou appuyez sur '/'",
       clearDrawer: "effacer",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Activer ou désactiver le mode sparkle",
       backToTop: "haut",
       footerNote: "cs@solucoes · HTML/CSS/JS pur · GitHub Pages",
       madeInBrazil: "Fait au Brésil",
@@ -1326,7 +1333,7 @@ window.PORTFOLIO_CONTENT = {
     stack: [
       {
         category: "Langages",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Architecture",
@@ -1387,7 +1394,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "usage : open <projet>. Essayez 'projects' pour voir les noms.",
       langSwitched: "Langue définie sur FR.",
       invalidLang: "usage : lang | lang pt | lang en | lang fr",
-      openedProject: "Ouvert : {name} → {url}"
+      openedProject: "Ouvert : {name} → {url}",
+      sparkleOn: "✦ mode sparkle activé — bougez la souris ou cliquez sur la page. (tapez 'sparkle' à nouveau pour désactiver)",
+      sparkleOff: "mode sparkle désactivé."
     }
   }
 };

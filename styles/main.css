@@ -317,9 +317,11 @@ pre {
   color: var(--fg);
   white-space: pre;
   letter-spacing: 0;
+  cursor: pointer;
 }
 
 .ascii-desktop {
+  display: inline-block;
   font-size: clamp(0.48rem, 1.18vw, 0.74rem);
   line-height: 1.08;
 }
@@ -1317,6 +1319,31 @@ pre {
   color: var(--fg-dim);
 }
 
+.terminal-sparkle-btn {
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.1rem 0.42rem;
+  font-size: 0.76rem;
+  opacity: 0.7;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease, text-shadow 150ms ease;
+}
+
+.terminal-sparkle-btn:hover,
+.terminal-sparkle-btn:focus-visible {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  opacity: 1;
+}
+
+.terminal-sparkle-btn.is-active {
+  color: #f2cc60;
+  background: var(--accent-bg);
+  border-color: rgba(63, 185, 80, 0.55);
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(242, 204, 96, 0.75);
+}
+
 .terminal-help-btn {
   color: var(--fg-dim);
   border: 1px solid var(--border);
@@ -1373,7 +1400,7 @@ pre {
   }
 
   .ascii-mobile {
-    display: block;
+    display: inline-block;
   }
 
   .partner-profile-grid {
@@ -1423,6 +1450,62 @@ pre {
   }
 }
 
+/* Easter egg: TUI rainbow sparkle trail */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.sparkle-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
+  will-change: transform, opacity;
+  animation-name: sparkle-float;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes sparkle-float {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx) * 0.25), calc(-50% + var(--dy) * 0.2)) scale(1.18) rotate(calc(var(--rot) * 0.25));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-particle {
+    animation-name: sparkle-fade;
+  }
+
+  @keyframes sparkle-fade {
+    0% {
+      opacity: 0.85;
+      transform: translate(-50%, -50%);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 /* Print stylesheet: clean monochrome resume */
 @media print {
   :root {
@@ -1443,7 +1526,8 @@ pre {
   .tui-btn,
   .skip-link,
   .ls-header,
-  .git-entry.is-toggle {
+  .git-entry.is-toggle,
+  .sparkle-layer {
     display: none !important;
   }
 
