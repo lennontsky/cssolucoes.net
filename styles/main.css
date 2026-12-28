@@ -1142,10 +1142,47 @@ pre {
   background: var(--bg-surface);
 }
 
+.zinho-body-row {
+  display: grid;
+  grid-template-columns: minmax(0, 62ch) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .zinho-text {
   margin: 0;
   color: var(--fg-muted);
-  max-width: 72ch;
+}
+
+.zinho-mascot {
+  margin: 0;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.zinho-mascot-img {
+  display: block;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #e5534b;
+  box-shadow: 0 0 0 3px rgba(229, 83, 75, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.zinho-mascot:hover .zinho-mascot-img {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 4px rgba(229, 83, 75, 0.28);
+}
+
+.zinho-mascot-caption {
+  font-size: 0.72rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.03em;
 }
 
 .page-footer {
@@ -1409,6 +1446,23 @@ pre {
 
   .partner-photo-frame {
     max-width: 156px;
+  }
+
+  .zinho-body-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .zinho-mascot {
+    order: -1;
+    justify-self: start;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  .zinho-mascot-img {
+    width: 64px;
+    height: 64px;
   }
 
   .case-diagram-desktop {

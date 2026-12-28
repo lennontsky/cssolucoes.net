@@ -83,6 +83,10 @@ window.PORTFOLIO_CONTENT = {
         caption: "clara.jpg",
         alt: "Clara Anna Miranda",
         position: "50% 24%"
+      },
+      zinho: {
+        src: "assets/paozinho.jpg",
+        caption: "CEO Pãozinho"
       }
     }
   },
@@ -453,6 +457,7 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "em fase inicial de concepção",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Frente criativa independente voltada para o desenvolvimento de jogos autorais. Um espaço próprio para explorar game design, mecânicas e protótipos com liberdade técnica e criativa, fora da lógica de consultoria. Arte humana, feita para humanos."
     },
     stack: [
@@ -891,6 +896,7 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "early conception stage",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Independent creative branch focused on original games. A space of our own to explore game design, mechanics, and prototypes with technical and creative freedom, outside consultancy constraints. Human art, made for humans."
     },
     stack: [
@@ -1328,6 +1334,7 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "phase initiale de conception",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Branche créative indépendante dédiée aux jeux originaux. Un espace propre pour explorer game design, mécaniques et prototypes en toute liberté technique et créative, hors contraintes de conseil. Art humain, fait pour les humains."
     },
     stack: [

@@ -499,6 +499,16 @@
       })
       .join("");
 
+    const zinhoPhoto = getMeta().photos && getMeta().photos.zinho;
+    const zinhoPhotoHtml = zinhoPhoto
+      ? `
+          <figure class="zinho-mascot" title="${escapeHtml(c.zinho.mascotAlt || zinhoPhoto.caption)}">
+            <img class="zinho-mascot-img" src="${escapeHtml(zinhoPhoto.src)}" alt="${escapeHtml(c.zinho.mascotAlt || zinhoPhoto.caption)}" loading="lazy">
+            <figcaption class="zinho-mascot-caption">${escapeHtml(zinhoPhoto.caption)}</figcaption>
+          </figure>
+      `
+      : "";
+
     section.innerHTML = `
       <div class="section-bar">
         <h2 class="section-cmd" id="heading-labs">
@@ -531,7 +541,10 @@
             <span class="status-badge is-tbd">${escapeHtml(c.zinho.status)} · ${escapeHtml(c.zinho.statusLabel)}</span>
           </div>
           <div class="tui-box-body">
-            <p class="zinho-text">${escapeHtml(c.zinho.text)}</p>
+            <div class="zinho-body-row">
+              <p class="zinho-text">${escapeHtml(c.zinho.text)}</p>
+              ${zinhoPhotoHtml}
+            </div>
           </div>
         </div>
       </div>
