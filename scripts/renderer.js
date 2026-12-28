@@ -7,6 +7,7 @@
   let observer = null;
   let currentSection = "cs";
   let placeholderHandler = null;
+  const openExperienceIds = new Set();
 
   function loadInitialLang() {
     try {
@@ -97,6 +98,7 @@
     document.getElementById("man-right").textContent = c.manualHeader.right;
     document.getElementById("skip-link").textContent = c.ui.skipToContent;
     document.getElementById("footer-note").textContent = c.ui.footerNote;
+    document.getElementById("footer-made-in").textContent = c.ui.madeInBrazil;
     document.getElementById("back-to-top").textContent = `[↑ ${c.ui.backToTop}]`;
     document.getElementById("terminal-input").placeholder = c.ui.promptHint;
     document.getElementById("terminal-clear-btn").textContent = c.ui.clearDrawer;
@@ -133,7 +135,7 @@
         (p) =>
           `<li><a class="partner-jump" href="#${escapeHtml(p.id)}"><span class="partner-name">${escapeHtml(p.name)}</span></a> ` +
           `<span class="partner-role">— ${escapeHtml(p.role)}:</span> ${escapeHtml(p.desc)} ` +
-          `<a class="partner-more" href="#${escapeHtml(p.id)}">[${escapeHtml(c.ui.labels.readChapter)}]</a></li>`
+          `<a class="partner-more" href="#${escapeHtml(p.id)}">[man ${escapeHtml(p.id)} ↓]</a></li>`
       )
       .join("");
 
@@ -264,39 +266,46 @@
     `;
   }
 
-  function renderExperienceList(exp, c) {
-    const itemsHtml = exp.items
-      .map((item) => {
-        const refBadge = item.ref
-          ? `<span class="git-ref${item.ref.startsWith("tag:") ? " is-tag" : ""}">(${escapeHtml(item.ref)})</span>`
-          : "";
-        const periodHtml = item.period
-          ? `<span class="git-period">${escapeHtml(item.period)}</span>`
-          : "";
-        const bulletsHtml = item.bullets
-          .map((b) => `<li><span>${escapeHtml(b)}</span></li>`)
-          .join("");
-
-        return `
-          <li class="git-entry">
-            <div class="git-graph-col" aria-hidden="true">
-              <span class="git-node">*</span>
-              <span class="git-rail"></span>
-            </div>
-            <div class="git-content">
-              <div class="git-meta">
-                <span class="git-hash">${escapeHtml(item.hash)}</span>
-                ${refBadge}
-                <span class="git-company">${escapeHtml(item.company)}</span>
-                ${periodHtml}
-              </div>
-              <div class="git-role">${escapeHtml(item.role)}</div>
-              <ul class="git-bullets">${bulletsHtml}</ul>
-            </div>
-          </li>
-        `;
-      })
+  function renderExperienceEntry(item) {
+    const refBadge = item.ref
+      ? `<span class="git-ref${item.ref.startsWith("tag:") ? " is-tag" : ""}">(${escapeHtml(item.ref)})</span>`
+      : "";
+    const periodHtml = item.period
+      ? `<span class="git-period">${escapeHtml(item.period)}</span>`
+      : "";
+    const bulletsHtml = item.bullets
+      .map((b) => `<li><span>${escapeHtml(b)}</span></li>`)
       .join("");
+
+    return `
+      <li class="git-entry">
+        <div class="git-graph-col" aria-hidden="true">
+          <span class="git-node">*</span>
+          <span class="git-rail"></span>
+        </div>
+        <div class="git-content">
+          <div class="git-meta">
+            <span class="git-hash">${escapeHtml(item.hash)}</span>
+            ${refBadge}
+            <span class="git-company">${escapeHtml(item.company)}</span>
+            ${periodHtml}
+          </div>
+          <div class="git-role">${escapeHtml(item.role)}</div>
+          <ul class="git-bullets">${bulletsHtml}</ul>
+        </div>
+      </li>
+    `;
+  }
+
+  function renderExperienceList(sectionId, exp, c) {
+    const firstItem = exp.items[0];
+    const moreItems = exp.items.slice(1);
+    const hasMore = moreItems.length > 0 || Boolean(exp.education);
+    const isExpanded = openExperienceIds.has(sectionId);
+    const moreId = `git-more-${sectionId}`;
+
+    const firstHtml = firstItem ? renderExperienceEntry(firstItem) : "";
+    const moreItemsHtml = moreItems.map(renderExperienceEntry).join("");
 
     const edu = exp.education;
     const eduDetailsHtml = Array.isArray(edu.details) && edu.details.length
@@ -319,14 +328,44 @@
       </li>
     `;
 
+    const expandLabel = c.ui.labels.expandHistory.replace("{count}", String(moreItems.length));
+    const collapseLabel = c.ui.labels.collapseHistory;
+    const toggleRowHtml = hasMore
+      ? `
+        <li class="git-entry is-toggle${isExpanded ? " is-open" : ""}">
+          <div class="git-graph-col" aria-hidden="true">
+            <span class="git-node">${isExpanded ? "|" : ":"}</span>
+            <span class="git-rail"></span>
+          </div>
+          <div class="git-content">
+            <button
+              type="button"
+              class="git-toggle-btn"
+              data-exp-toggle="${escapeHtml(sectionId)}"
+              aria-expanded="${String(isExpanded)}"
+              aria-controls="${escapeHtml(moreId)}"
+            >
+              <span class="git-toggle-sigil" aria-hidden="true">${isExpanded ? "[-]" : "[+]"}</span>
+              <span>${escapeHtml(isExpanded ? collapseLabel : expandLabel)}</span>
+            </button>
+          </div>
+        </li>
+      `
+      : "";
+
     return `
       <div class="chapter-log-label">
         <span class="prompt-sigil">$</span> ${escapeHtml(c.ui.labels.historyCmd)}
       </div>
       <ol class="git-log">
-        ${itemsHtml}
-        ${eduHtml}
+        ${firstHtml}
+        ${toggleRowHtml}
       </ol>
+      ${
+        hasMore
+          ? `<ol class="git-log git-log-more" id="${escapeHtml(moreId)}"${isExpanded ? "" : " hidden"}>${moreItemsHtml}${eduHtml}</ol>`
+          : ""
+      }
     `;
   }
 
@@ -381,7 +420,7 @@
       </div>
 
       <div class="partner-timeline">
-        ${renderExperienceList(profile.experience, c)}
+        ${renderExperienceList(sectionId, profile.experience, c)}
       </div>
     `;
   }
@@ -503,14 +542,14 @@
     const cardsHtml = c.stack
       .map((group) => {
         const itemsHtml = group.items
-          .map((item) => `<span>${escapeHtml(item)}</span>`)
-          .join(' <span class="stack-sep" aria-hidden="true">·</span> ');
+          .map((item) => `<span class="stack-tag">${escapeHtml(item)}</span>`)
+          .join("");
 
         return `
           <div class="stack-card">
             <div class="stack-card-head">
               <strong>┌─ ${escapeHtml(group.category)}</strong>
-              <span>${group.items.length}</span>
+              <span aria-hidden="true">─┐</span>
             </div>
             <div class="stack-card-body">${itemsHtml}</div>
           </div>
@@ -684,6 +723,24 @@
         const msg = getContent().ui.placeholderNotice.replace("{key}", key);
         if (typeof placeholderHandler === "function") {
           placeholderHandler(msg, key);
+        }
+        return;
+      }
+
+      const expToggle = event.target.closest("[data-exp-toggle]");
+      if (expToggle) {
+        const partnerId = expToggle.dataset.expToggle;
+        if (partnerId) {
+          if (openExperienceIds.has(partnerId)) {
+            openExperienceIds.delete(partnerId);
+          } else {
+            openExperienceIds.add(partnerId);
+          }
+          const c = getContent();
+          if (partnerId === "clara") renderClara(c);
+          if (partnerId === "stella") renderStella(c);
+          const nextBtn = document.querySelector(`[data-exp-toggle="${partnerId}"]`);
+          if (nextBtn) nextBtn.focus({ preventScroll: true });
         }
         return;
       }
