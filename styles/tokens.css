@@ -1,0 +1,29 @@
+:root {
+  /* Palette: sober high-contrast dark terminal (GitHub Dark base) */
+  --bg: #0d1117;
+  --bg-surface: #141920;
+  --bg-hover: #192029;
+  --fg: #e6edf3;
+  --fg-muted: #9da7b3;
+  --fg-dim: #6e7681;
+  --border: #2b313a;
+  --border-strong: #3d444d;
+
+  /* Single accent color — terminal green (default) */
+  --accent: #3fb950;
+  --accent-bg: rgba(63, 185, 80, 0.10);
+
+  /* Optional alternative: uncomment these 2 lines for classic amber */
+  /* --accent: #e0a526; */
+  /* --accent-bg: rgba(224, 165, 38, 0.10); */
+
+  /* Typography (easy swaps: 'IBM Plex Mono', 'Fira Mono', 'Share Tech Mono') */
+  --font-mono: 'Ubuntu Mono', 'IBM Plex Mono', 'Cascadia Mono', 'Consolas', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Sizing & layout */
+  --max-width: 900px;
+  --topbar-height: 44px;
+  --prompt-height: 46px;
+  --radius: 2px;
+  --section-gap: 4rem;
+}

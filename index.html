@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C&amp;S Soluções — Engenharia de Sistemas Interligados &amp; Arquitetura</title>
+  <meta name="description" content="C&amp;S Soluções — consultoria de engenharia de sistemas interligados, integrações, arquitetura cloud, dados e Unity/UI. Co-fundadoras: Clara Anna e Stella Lourenço Lage.">
+  <meta name="theme-color" content="#0d1117">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Ir para o conteúdo</a>
+
+  <header class="statusbar" role="banner">
+    <div class="statusbar-inner">
+      <nav aria-label="Seções principais">
+        <ul class="nav-list" id="nav-list"></ul>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Alternar idioma" id="lang-toggle">
+        <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">[PT-BR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR]</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <div class="man-header" aria-hidden="true">
+      <span id="man-left">CS-SOLUCOES(1)</span>
+      <span class="man-center" id="man-center">Engenharia de Sistemas · Clara Anna &amp; Stella</span>
+      <span id="man-right">BRASIL</span>
+    </div>
+
+    <section id="cs" class="tui-section" aria-labelledby="heading-cs"></section>
+    <section id="cases" class="tui-section" aria-labelledby="heading-cases"></section>
+    <section id="clara" class="tui-section" aria-labelledby="heading-clara"></section>
+    <section id="stella" class="tui-section" aria-labelledby="heading-stella"></section>
+    <section id="labs" class="tui-section" aria-labelledby="heading-labs"></section>
+    <section id="stack" class="tui-section" aria-labelledby="heading-stack"></section>
+    <section id="contact" class="tui-section" aria-labelledby="heading-contact"></section>
+
+    <footer class="page-footer">
+      <span id="footer-note">cs@solucoes · HTML/CSS/JS puro · GitHub Pages</span>
+      <a href="#cs" id="back-to-top">[↑ topo]</a>
+    </footer>
+
+    <noscript>
+      <p style="margin-top: 2rem; color: #e6edf3;">
+        C&amp;S Soluções — Engenharia de sistemas interligados e arquitetura de software.
+        Co-fundadoras: Clara Anna e Stella Lourenço Lage.
+        Ative o JavaScript para carregar o conteúdo completo.
+        Contato: <a href="mailto:contato@cssolucoes.net">contato@cssolucoes.net</a>.
+      </p>
+    </noscript>
+  </main>
+
+  <aside class="terminal-dock" aria-label="Prompt interativo">
+    <div class="terminal-drawer" id="terminal-drawer" hidden>
+      <div class="terminal-drawer-inner">
+        <div class="terminal-drawer-bar">
+          <span id="terminal-drawer-title">stdout</span>
+          <div class="terminal-drawer-actions">
+            <button type="button" class="tui-btn" id="terminal-clear-btn">limpar</button>
+            <button type="button" class="tui-btn" id="terminal-close-btn">esc</button>
+          </div>
+        </div>
+        <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <form class="terminal-form" id="terminal-form" autocomplete="off">
+      <label class="terminal-prompt" for="terminal-input" id="terminal-prompt">cs@solucoes:~$</label>
+      <input
+        id="terminal-input"
+        class="terminal-input"
+        type="text"
+        spellcheck="false"
+        autocapitalize="off"
+        autocorrect="off"
+        placeholder="digite 'help' ou pressione '/'"
+        aria-label="Campo de comando do terminal"
+      >
+      <button type="button" class="terminal-help-btn" id="terminal-help-btn">help</button>
+    </form>
+  </aside>
+
+  <script src="data/content.js"></script>
+  <script src="scripts/renderer.js"></script>
+  <script src="scripts/terminal.js"></script>
+</body>
+</html>
