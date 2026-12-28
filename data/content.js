@@ -1,5 +1,5 @@
 /**
- * Conteúdo do site da C&S Soluções + seções Clara & Stella (Co-fundadoras)
+ * Conteúdo do site da C&S Soluções + seções Clara & Stella (Co-founders)
  * + projetos + Estúdios Zinho (PT-BR padrão / EN / FR).
  *
  * Todos os links estão configurados (sem placeholders pendentes).
@@ -81,7 +81,7 @@ window.PORTFOLIO_CONTENT = {
       clara: {
         src: "assets/clara.jpg",
         caption: "clara.jpg",
-        alt: "Clara Anna",
+        alt: "Clara Anna Miranda",
         position: "50% 24%"
       }
     }
@@ -91,8 +91,8 @@ window.PORTFOLIO_CONTENT = {
     metaTitle: "C&S Soluções — Engenharia de Sistemas Interligados & Arquitetura",
     manualHeader: {
       left: "CS-SOLUCOES(1)",
-      center: "Engenharia de Sistemas · Clara Anna & Stella",
-      right: "BRASIL"
+      center: "Engenharia de Sistemas · C&S Soluções",
+      right: "SÃO PAULO, BR"
     },
     nav: [
       { id: "cs", key: "1", label: "cs" },
@@ -112,6 +112,7 @@ window.PORTFOLIO_CONTENT = {
       closeDrawer: "esc",
       backToTop: "topo",
       footerNote: "cs@solucoes · HTML/CSS/JS puro · GitHub Pages",
+      madeInBrazil: "Feito no Brasil",
       placeholderNotice: "Placeholder ainda não configurado. Atualize meta.links.{key} em data/content.js.",
       labels: {
         role: "CARGO",
@@ -130,8 +131,9 @@ window.PORTFOLIO_CONTENT = {
         csPartners: "SÓCIAS",
         csWhy: "POR QUE A GENTE",
         csContact: "CONTATO",
-        readChapter: "ver capítulo ↓",
         historyCmd: "git log --graph --oneline",
+        expandHistory: "git log --all (+{count} commits + formação)",
+        collapseHistory: "recolher",
         labsSubtitle: "Repositórios públicos, experimentos de homelab e código aberto — para quem quiser ver código de perto.",
         available: "Em operação — aberta para conversas com parceiros, projetos sob medida, consultoria de arquitetura ou alocação técnica"
       },
@@ -140,8 +142,8 @@ window.PORTFOLIO_CONTENT = {
         cases: { command: "cat ./cases/*.txt", title: "CASES" },
         caseHomelab: { command: "cat ./cases/homelab.txt", title: "CASE 01 · NA PRÁTICA" },
         caseProduction: { command: "cat ./cases/producao.txt", title: "CASE 02 · EM PRODUÇÃO" },
-        stella: { command: "whoami --stella", title: "CO-FUNDADORA" },
-        clara: { command: "whoami --clara", title: "CO-FUNDADORA" },
+        stella: { command: "whoami --stella", title: "CO-FOUNDER" },
+        clara: { command: "whoami --clara", title: "CO-FOUNDER" },
         labs: { command: "ls -la ~/labs", title: "OPEN-SOURCE & LABS" },
         zinho: { command: "cat ~/labs/studios-zinho.txt", title: "FRENTE CRIATIVA" },
         stack: { command: "cat /etc/stack.conf", title: "STACK" },
@@ -150,33 +152,32 @@ window.PORTFOLIO_CONTENT = {
     },
     cs: {
       title: "C&S Soluções",
-      tagline: "Consultoria de Engenharia de Sistemas & Arquitetura · Brasil · Remote-friendly",
+      tagline: "Consultoria de Engenharia de Sistemas & Arquitetura · São Paulo, BR · Remote-first",
       status: "status: open_for_projects",
-      whatIs: "Engenharia de sistemas interligados sob medida para a necessidade real. Sem reinventar a roda: entendemos o problema, aproveitamos o que já funciona no seu ecossistema e desenhamos as integrações e automações que fazem tudo conversar.",
+      whatIs: "Software sob medida, sem enrolação: analisamos caso a caso, partimos do que já funciona na sua operação e desenhamos melhorias que fazem sentido para a sua realidade.",
       services: [
-        "Automação e integração de ponta a ponta: conectar ferramentas do dia a dia (chatbots, APIs, planilhas, bancos de dados, infra) para eliminar trabalho manual sem criar software desnecessário.",
-        "Arquitetura e desenvolvimento back-end (APIs, microsserviços, BFFs e modernização de sistemas legados).",
-        "Integração entre ecossistemas diferentes (front-ends React/React Native, apps em Unity, gateways de pagamento e APIs externas).",
-        "Engenharia de dados e data lakes em cloud (extração, modelagem e camadas analíticas).",
-        "Observabilidade, CI/CD e automação de ferramentas internas."
+        "Arquitetura & Engenharia Back-end: entender o problema e construir o que faz sentido — não a receita da moda. APIs, microsserviços, BFFs, cloud, dados, observabilidade e modernização de legados.",
+        "Sistemas Interligados & Automações: criar sistemas que se conversam e se retroalimentam, integrando ferramentas do dia a dia e chatbots (Discord, Home Assistant, APIs, bancos e serviços externos).",
+        "Self-hosted & Open-source: hospedar e integrar aplicações em infraestrutura local ou própria com base em software livre — mantendo a autonomia dos dados e fugindo de custos crescentes de cloud e SaaS.",
+        "Interfaces Web, Mobile & Unity: dar visibilidade e operação aos seus sistemas na ponta certa — Web/PWA, mobile e projetos em Unity (UI, ferramentas internas, ajustes e integração direta com back-end e APIs)."
       ],
-      audience: "Startups e empresas de tecnologia que precisam de engenharia e arquitetura sênior — seja para tirar uma base técnica do zero, destravar integrações complexas ou reforçar o time em entregas críticas.",
+      audience: "Times e empresas que precisam de engenharia sênior — seja para tirar uma base do zero, destravar integrações, automatizar a operação ou reforçar entregas críticas.",
       partners: [
         {
           id: "clara",
-          name: "Clara Anna",
-          role: "Co-fundadora",
-          desc: "Liderança da frente de consultoria — arquitetura de software, back-end, cloud, dados e entregas técnicas (10+ anos de desenvolvimento)."
+          name: "Clara Anna Miranda",
+          role: "Co-founder",
+          desc: "Frente de consultoria — arquitetura, back-end, cloud, dados e entregas técnicas (10+ anos)."
         },
         {
           id: "stella",
           name: "Stella Lourenço Lage",
-          role: "Co-fundadora",
-          desc: "Gestão da empresa, operação, relacionamento comercial e liderança criativa do Estúdios Zinho. Programadora Unity & UI (7+ anos)."
+          role: "Co-founder",
+          desc: "Gestão, operação, comercial e liderança criativa do Estúdios Zinho. Unity & UI (7+ anos)."
         }
       ],
-      whyUs: "Contato direto com quem projeta e escreve o código (sem telefone sem fio), foco em soluções sustentáveis sem over-engineering e bagagem real em sistemas de produção de alta escala.",
-      statusNote: "Em operação — aberta para conversas com parceiros, projetos sob medida, consultoria de arquitetura ou alocação técnica."
+      whyUs: "Contato direto com quem projeta e escreve o código (sem intermediários), soluções sustentáveis sem over-engineering, bagagem em sistemas de alta escala e preferência por autonomia e open-source.",
+      statusNote: "Aberta para projetos sob medida, consultoria de arquitetura ou alocação técnica:"
     },
     caseProduction: {
       title: "Em produção: back-end em escala, dados e jogos live",
@@ -244,9 +245,9 @@ window.PORTFOLIO_CONTENT = {
     stella: {
       name: "Stella Lourenço Lage",
       nickname: "",
-      title: "Co-fundadora @ C&S Soluções | Liderança Criativa @ Estúdios Zinho · Unity & UI (7+ anos)",
-      location: "Brasil · Remote-friendly",
-      languages: "Português (Nativo) · Inglês (Profissional Completo)",
+      title: "Co-founder @ C&S Soluções | Liderança Criativa @ Estúdios Zinho · Unity & UI (7+ anos)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Português (Nativo) · Inglês (Avançado) · Francês (Em aprendizado)",
       bio: [
         "Na C&S Soluções, cuida da gestão da empresa, operação, relacionamento comercial e condução de contratos — além de liderar a frente criativa do Estúdios Zinho. Na parte técnica, atua há 7+ anos como programadora Unity com foco em interfaces responsivas e dinâmicas para jogos (BitCake Studio, Rogue Snail e Kinship Entertainment).",
         "Experiência em localização multi-cultura, criação de ferramentas internas em Unity para automatizar processos manuais, integração de configurações com back-end e otimização de fluxos entre times de arte, UI/UX, QA e engenharia."
@@ -258,7 +259,7 @@ window.PORTFOLIO_CONTENT = {
             ref: "HEAD -> stella",
             company: "C&S Soluções",
             period: "Atual",
-            role: "Co-fundadora",
+            role: "Co-founder",
             bullets: [
               "Gestão da empresa, operação, relacionamento comercial, condução de contratos e liderança criativa do Estúdios Zinho."
             ]
@@ -319,11 +320,11 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     clara: {
-      name: "Clara Anna",
+      name: "Clara Anna Miranda",
       nickname: "",
-      title: "Co-fundadora @ C&S Soluções (Consultoria) | Engenheira Back-end Sênior & Arquiteta (10+ anos)",
-      location: "Brasil · Remote-friendly",
-      languages: "Português (Nativo) · Inglês (Profissional Completo)",
+      title: "Co-founder @ C&S Soluções (Consultoria) | Engenheira Back-end Sênior & Arquiteta (10+ anos)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Português (Nativo) · Inglês (Avançado) · Francês (Em aprendizado)",
       bio: [
         "Engenheira de software back-end (10+ anos) e javeira em recuperação. Planejo e desenvolvo software que conversa com um pouco de tudo — de front-ends em React/React Native e apps em Unity até data lakes e serviços de terceiros — além de garantir que tudo isso continue de pé em produção.",
         "Hoje lidero a frente de consultoria da C&S Soluções (desenvolvimento e arquitetura sob medida), enquanto construo em paralelo com a Stella o Estúdios Zinho e mantenho projetos self-hosted no meu homelab."
@@ -335,7 +336,7 @@ window.PORTFOLIO_CONTENT = {
             ref: "HEAD -> clara",
             company: "C&S Soluções",
             period: "Atual",
-            role: "Co-fundadora",
+            role: "Co-founder",
             bullets: [
               "Liderança da frente de consultoria: arquitetura de soluções e desenvolvimento sob demanda para clientes (back-end, cloud, integrações e dados)."
             ]
@@ -402,7 +403,7 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     projects: {
-      totalLine: "total 6 repositórios · clique para expandir o contexto técnico",
+      totalLine: "total 4 repositórios · clique para expandir o contexto técnico",
       items: [
         {
           id: "health-tracker",
@@ -443,26 +444,6 @@ window.PORTFOLIO_CONTENT = {
           tags: ["TypeScript", "Fastify", "JSON Schema"],
           summary: "Ferramenta local para buscar, baixar e organizar tablaturas Guitar Pro (.gp*) integrada ao TuxGuitar.",
           techContext: "TypeScript/Fastify, scraping paralelo multi-provider (Promise.allSettled), contratos JSON Schema e proteção contra path traversal."
-        },
-        {
-          id: "vehicles-api",
-          name: "vehicles-api",
-          perms: "drwxr-xr-x",
-          category: "java / resilience",
-          repo: "https://github.com/lennontsky/vehicles-api",
-          tags: ["Java 17", "Spring Boot 3", "Flyway", "OpenAPI", "Docker"],
-          summary: "API REST em Java 17 / Spring Boot 3 para gestão de veículos com resiliência em API externa.",
-          techContext: "Migrations Flyway, fallback automático, OpenAPI/Swagger, Docker non-root e testes unitários em camadas."
-        },
-        {
-          id: "joguinhos-em-tudo",
-          name: "joguinhos-em-tudo",
-          perms: "drwxr-xr-x",
-          category: "open-source",
-          repo: "https://github.com/lennontsky/joguinhos-em-tudo",
-          tags: ["Python", "C#", "Open Source"],
-          summary: "Projeto open-source de jogos com Python e C# e contribuições da comunidade.",
-          techContext: ""
         }
       ],
       privateNote: "Grande parte do trabalho profissional em produção (microsserviços em escala, AWS/GCP, Kafka, Datadog, BigQuery e integrações/UI em Unity) reside em repositórios privados."
@@ -471,24 +452,32 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "em fase inicial de concepção",
-      text: "Frente criativa independente voltada para o desenvolvimento de jogos autorais. Um espaço próprio para explorar game design, mecânicas e protótipos com liberdade técnica e criativa, fora da lógica de consultoria. Escopo, gênero e primeiro projeto ainda em definição."
+      text: "Frente criativa independente voltada para o desenvolvimento de jogos autorais. Um espaço próprio para explorar game design, mecânicas e protótipos com liberdade técnica e criativa, fora da lógica de consultoria. Arte humana, feita para humanos."
     },
     stack: [
       {
         category: "Linguagens",
-        items: ["Java", "Kotlin", "C#", "TypeScript/Node.js", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
-        category: "Back-end, Unity & UI",
-        items: ["Spring Boot", "Fastify", "Microsserviços", "BFFs", "DDD", "REST/OpenAPI", "Kafka", "Unity", "UI Engineering", "Internal Unity Tools", "Localization"]
+        category: "Back-end & Arquitetura",
+        items: ["Node.js", "Spring Boot", "Fastify", "Microsserviços", "BFFs", "REST/OpenAPI", "Kafka", "DDD"]
       },
       {
-        category: "Cloud & Infra",
-        items: ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions (CI/CD)", "Linux/Self-hosting"]
+        category: "Web, Mobile & Unity",
+        items: ["Unity", "UI Responsiva", "Ferramentas Unity", "Localização", "React", "React Native", "PWA"]
+      },
+      {
+        category: "Cloud & Self-hosted",
+        items: ["AWS", "GCP", "Linux", "Self-hosting", "Docker", "Kubernetes", "GitHub Actions"]
       },
       {
         category: "Dados & Observabilidade",
-        items: ["PostgreSQL", "MySQL", "BigQuery", "Drizzle ORM", "Flyway", "Datadog", "CloudWatch"]
+        items: ["PostgreSQL", "MySQL", "BigQuery", "Data Lakes", "Datadog", "CloudWatch"]
+      },
+      {
+        category: "Automações & Integrações",
+        items: ["Chatbots / Discord", "Home Assistant", "APIs & Webhooks", "OCR local", "Open-source"]
       }
     ],
     contact: {
@@ -503,8 +492,8 @@ window.PORTFOLIO_CONTENT = {
         ["help", "Exibe esta ajuda e os atalhos de teclado"],
         ["cs", "Volta para o topo / C&S Soluções (alias: home)"],
         ["cases", "Cases de arquitetura e produção (alias: case, homelab)"],
-        ["clara", "Capítulo Clara Anna — Co-fundadora (alias: whoami, exp)"],
-        ["stella", "Capítulo Stella Lourenço Lage — Co-fundadora"],
+        ["clara", "Perfil Clara Anna Miranda — Co-founder (alias: man clara, whoami, exp)"],
+        ["stella", "Perfil Stella Lourenço Lage — Co-founder (alias: man stella)"],
         ["labs", "Open-source e projetos públicos (alias: projects, ls, ls -la, tree)"],
         ["open <repo>", "Expande e foca um projeto (alias: cat <repo>)"],
         ["zinho", "Abre a nota do Estúdios Zinho"],
@@ -537,8 +526,8 @@ window.PORTFOLIO_CONTENT = {
     metaTitle: "C&S Soluções — Interconnected Systems Engineering & Architecture",
     manualHeader: {
       left: "CS-SOLUCOES(1)",
-      center: "Systems Engineering · Clara Anna & Stella",
-      right: "BRAZIL"
+      center: "Systems Engineering · C&S Soluções",
+      right: "SÃO PAULO, BR"
     },
     nav: [
       { id: "cs", key: "1", label: "cs" },
@@ -558,6 +547,7 @@ window.PORTFOLIO_CONTENT = {
       closeDrawer: "esc",
       backToTop: "top",
       footerNote: "cs@solucoes · plain HTML/CSS/JS · GitHub Pages",
+      madeInBrazil: "Made in Brazil",
       placeholderNotice: "Placeholder not configured yet. Update meta.links.{key} in data/content.js.",
       labels: {
         role: "ROLE",
@@ -576,8 +566,9 @@ window.PORTFOLIO_CONTENT = {
         csPartners: "PARTNERS",
         csWhy: "WHY WORK WITH US",
         csContact: "CONTACT",
-        readChapter: "read chapter ↓",
         historyCmd: "git log --graph --oneline",
+        expandHistory: "git log --all (+{count} commits + education)",
+        collapseHistory: "collapse",
         labsSubtitle: "Public repositories, homelab experiments, and open-source code — for anyone who wants to inspect code up close.",
         available: "Operating — open to conversations with partners, custom projects, architecture consulting, or embedded technical engagements"
       },
@@ -596,33 +587,32 @@ window.PORTFOLIO_CONTENT = {
     },
     cs: {
       title: "C&S Soluções",
-      tagline: "Systems Engineering & Architecture Consultancy · Brazil · Remote-friendly",
+      tagline: "Systems Engineering & Architecture Consultancy · São Paulo, BR · Remote-first",
       status: "status: open_for_projects",
-      whatIs: "Tailored interconnected systems engineering built around the real need. No reinventing the wheel: we understand the problem, leverage what already works in your ecosystem, and design the integrations and automations that make everything talk.",
+      whatIs: "No-nonsense custom software: we look at each case individually, build on what already works in your operation, and design improvements that fit your reality.",
       services: [
-        "End-to-end automation and integration: connecting everyday tools (chatbots, APIs, spreadsheets, databases, infra) to eliminate manual work without building unnecessary software.",
-        "Back-end architecture and development (APIs, microservices, BFFs, and legacy modernization).",
-        "Integration across different ecosystems (React/React Native front-ends, Unity apps, payment gateways, and external APIs).",
-        "Data engineering and cloud data lakes (extraction, modeling, and analytical layers).",
-        "Observability, CI/CD, and internal tooling automation."
+        "Architecture & Back-end Engineering: understanding the problem and building what makes sense — not whatever is trending. APIs, microservices, BFFs, cloud, data, observability, and legacy modernization.",
+        "Interconnected Systems & Automation: building systems that talk to and feed into each other, integrating everyday tools and chatbots (Discord, Home Assistant, APIs, databases, and external services).",
+        "Self-hosted & Open-source: deploying and integrating applications on local or self-managed infrastructure powered by open-source software — keeping data ownership and avoiding ever-growing cloud and SaaS bills.",
+        "Web, Mobile & Unity Interfaces: giving your systems the right interface to operate and visualize data — Web/PWA, mobile, and Unity projects (UI, internal tools, fixes, and direct back-end/API integration)."
       ],
-      audience: "Startups and tech companies that need senior engineering and architecture — whether standing up a technical foundation from scratch, unblocking complex integrations, or reinforcing the team on critical deliveries.",
+      audience: "Teams and companies that need senior engineering — whether standing up a foundation from scratch, unblocking integrations, automating operations, or reinforcing critical deliveries.",
       partners: [
         {
           id: "clara",
-          name: "Clara Anna",
+          name: "Clara Anna Miranda",
           role: "Co-founder",
-          desc: "Head of the consultancy branch — software architecture, back-end, cloud, data, and technical delivery (10+ years of development)."
+          desc: "Consultancy branch — architecture, back-end, cloud, data, and technical delivery (10+ years)."
         },
         {
           id: "stella",
           name: "Stella Lourenço Lage",
           role: "Co-founder",
-          desc: "Company management, operations, commercial relations, and creative lead at Estúdios Zinho. Unity & UI programmer (7+ years)."
+          desc: "Management, operations, commercial relations, and creative lead at Estúdios Zinho. Unity & UI (7+ years)."
         }
       ],
-      whyUs: "Direct contact with the people designing and writing the code (no broken telephone), focus on maintainable solutions without over-engineering, and real experience with high-scale production systems.",
-      statusNote: "Operating — open to conversations with partners, custom projects, architecture consulting, or embedded technical engagements."
+      whyUs: "Direct contact with the people designing and writing the code (no middlemen), maintainable solutions without over-engineering, high-scale production experience, and a strong bias toward autonomy and open-source.",
+      statusNote: "Open for custom projects, architecture consulting, or embedded technical engagements:"
     },
     caseProduction: {
       title: "In production: high-scale back-end, data, and live games",
@@ -691,8 +681,8 @@ window.PORTFOLIO_CONTENT = {
       name: "Stella Lourenço Lage",
       nickname: "",
       title: "Co-founder @ C&S Soluções | Creative Lead @ Estúdios Zinho · Unity & UI (7+ years)",
-      location: "Brazil · Remote-friendly",
-      languages: "Portuguese (Native) · English (Full Professional)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Portuguese (Native) · English (Advanced) · French (Learning)",
       bio: [
         "At C&S Soluções, she handles company management, operations, commercial relations, and contracts — and leads the creative direction of Estúdios Zinho. On the technical side, she has 7+ years of Unity programming focused on responsive, dynamic game UI (BitCake Studio, Rogue Snail, and Kinship Entertainment).",
         "Experience with multi-culture localization, internal Unity tooling to automate manual workflows, backend configuration integration, and cross-team process optimization across art, UI/UX, QA, and engineering."
@@ -765,11 +755,11 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     clara: {
-      name: "Clara Anna",
+      name: "Clara Anna Miranda",
       nickname: "",
       title: "Co-founder @ C&S Soluções (Consultancy) | Senior Back-end Engineer & Architect (10+ years)",
-      location: "Brazil · Remote-friendly",
-      languages: "Portuguese (Native) · English (Full Professional)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Portuguese (Native) · English (Advanced) · French (Learning)",
       bio: [
         "Back-end software engineer (10+ years) and recovering Java dev. I design and build software that talks to a bit of everything — from React/React Native front-ends and Unity apps to data lakes and third-party services — and make sure it all stays up in production.",
         "Today I lead the consultancy branch at C&S Soluções (custom development and architecture), while building Estúdios Zinho in parallel with Stella and running self-hosted projects on my homelab."
@@ -848,7 +838,7 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     projects: {
-      totalLine: "total 6 repositories · click to expand technical context",
+      totalLine: "total 4 repositories · click to expand technical context",
       items: [
         {
           id: "health-tracker",
@@ -889,26 +879,6 @@ window.PORTFOLIO_CONTENT = {
           tags: ["TypeScript", "Fastify", "JSON Schema"],
           summary: "Local tool to search, download, and organize Guitar Pro (.gp*) tabs integrated with TuxGuitar.",
           techContext: "TypeScript/Fastify, parallel multi-provider scraping (Promise.allSettled), JSON Schema contracts, and path traversal protection."
-        },
-        {
-          id: "vehicles-api",
-          name: "vehicles-api",
-          perms: "drwxr-xr-x",
-          category: "java / resilience",
-          repo: "https://github.com/lennontsky/vehicles-api",
-          tags: ["Java 17", "Spring Boot 3", "Flyway", "OpenAPI", "Docker"],
-          summary: "Java 17 / Spring Boot 3 REST API for vehicle management with external API resilience.",
-          techContext: "Flyway migrations, automatic fallback, OpenAPI/Swagger, non-root Docker image, and layered unit tests."
-        },
-        {
-          id: "joguinhos-em-tudo",
-          name: "joguinhos-em-tudo",
-          perms: "drwxr-xr-x",
-          category: "open-source",
-          repo: "https://github.com/lennontsky/joguinhos-em-tudo",
-          tags: ["Python", "C#", "Open Source"],
-          summary: "Open-source mini-games project with Python and C# and community contributions.",
-          techContext: ""
         }
       ],
       privateNote: "Much of our production work (high-scale microservices, AWS/GCP, Kafka, Datadog, BigQuery, and Unity integrations/UI) lives in private repositories."
@@ -917,24 +887,32 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "early conception stage",
-      text: "Independent creative branch focused on original games. A space of our own to explore game design, mechanics, and prototypes with technical and creative freedom, outside consultancy constraints. Scope, genre, and first project are still being defined."
+      text: "Independent creative branch focused on original games. A space of our own to explore game design, mechanics, and prototypes with technical and creative freedom, outside consultancy constraints. Human art, made for humans."
     },
     stack: [
       {
         category: "Languages",
-        items: ["Java", "Kotlin", "C#", "TypeScript/Node.js", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
-        category: "Back-end, Unity & UI",
-        items: ["Spring Boot", "Fastify", "Microservices", "BFFs", "DDD", "REST/OpenAPI", "Kafka", "Unity", "UI Engineering", "Internal Unity Tools", "Localization"]
+        category: "Back-end & Architecture",
+        items: ["Node.js", "Spring Boot", "Fastify", "Microservices", "BFFs", "REST/OpenAPI", "Kafka", "DDD"]
       },
       {
-        category: "Cloud & Infra",
-        items: ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions (CI/CD)", "Linux/Self-hosting"]
+        category: "Web, Mobile & Unity",
+        items: ["Unity", "Responsive UI", "Internal Unity Tools", "Localization", "React", "React Native", "PWA"]
+      },
+      {
+        category: "Cloud & Self-hosted",
+        items: ["AWS", "GCP", "Linux", "Self-hosting", "Docker", "Kubernetes", "GitHub Actions"]
       },
       {
         category: "Data & Observability",
-        items: ["PostgreSQL", "MySQL", "BigQuery", "Drizzle ORM", "Flyway", "Datadog", "CloudWatch"]
+        items: ["PostgreSQL", "MySQL", "BigQuery", "Data Lakes", "Datadog", "CloudWatch"]
+      },
+      {
+        category: "Automation & Integrations",
+        items: ["Chatbots / Discord", "Home Assistant", "APIs & Webhooks", "Local OCR", "Open-source"]
       }
     ],
     contact: {
@@ -949,8 +927,8 @@ window.PORTFOLIO_CONTENT = {
         ["help", "Show this help message and shortcuts"],
         ["cs", "Back to top / C&S Soluções (alias: home)"],
         ["cases", "Architecture and production cases (alias: case, homelab)"],
-        ["clara", "Clara Anna — Co-founder chapter (alias: whoami, exp)"],
-        ["stella", "Stella Lourenço Lage — Co-founder chapter"],
+        ["clara", "Clara Anna Miranda — Co-founder profile (alias: man clara, whoami, exp)"],
+        ["stella", "Stella Lourenço Lage — Co-founder profile (alias: man stella)"],
         ["labs", "Open-source and public repos (alias: projects, ls, ls -la, tree)"],
         ["open <repo>", "Expand and focus a project (alias: cat <repo>)"],
         ["zinho", "Open Estúdios Zinho note"],
@@ -983,8 +961,8 @@ window.PORTFOLIO_CONTENT = {
     metaTitle: "C&S Soluções — Ingénierie de systèmes interconnectés & Architecture",
     manualHeader: {
       left: "CS-SOLUCOES(1)",
-      center: "Ingénierie logicielle · Clara Anna & Stella",
-      right: "BRÉSIL"
+      center: "Ingénierie logicielle · C&S Soluções",
+      right: "SÃO PAULO, BR"
     },
     nav: [
       { id: "cs", key: "1", label: "cs" },
@@ -1004,6 +982,7 @@ window.PORTFOLIO_CONTENT = {
       closeDrawer: "esc",
       backToTop: "haut",
       footerNote: "cs@solucoes · HTML/CSS/JS pur · GitHub Pages",
+      madeInBrazil: "Fait au Brésil",
       placeholderNotice: "Lien non configuré. Mettez à jour meta.links.{key} dans data/content.js.",
       labels: {
         role: "RÔLE",
@@ -1022,8 +1001,9 @@ window.PORTFOLIO_CONTENT = {
         csPartners: "ASSOCIÉES",
         csWhy: "POURQUOI NOUS",
         csContact: "CONTACT",
-        readChapter: "voir profil ↓",
         historyCmd: "git log --graph --oneline",
+        expandHistory: "git log --all (+{count} commits + formation)",
+        collapseHistory: "replier",
         labsSubtitle: "Dépôts publics, expérimentations homelab et open source — pour celles et ceux qui veulent lire le code de près.",
         available: "En activité — ouvertes aux échanges avec des partenaires, projets sur mesure, conseil en architecture ou missions techniques"
       },
@@ -1032,8 +1012,8 @@ window.PORTFOLIO_CONTENT = {
         cases: { command: "cat ./cases/*.txt", title: "CAS" },
         caseHomelab: { command: "cat ./cases/homelab.txt", title: "CAS 01 · EN PRATIQUE" },
         caseProduction: { command: "cat ./cases/production.txt", title: "CAS 02 · EN PRODUCTION" },
-        clara: { command: "whoami --clara", title: "CO-FONDATRICE" },
-        stella: { command: "whoami --stella", title: "CO-FONDATRICE" },
+        clara: { command: "whoami --clara", title: "CO-FOUNDER" },
+        stella: { command: "whoami --stella", title: "CO-FOUNDER" },
         labs: { command: "ls -la ~/labs", title: "OPEN-SOURCE & LABS" },
         zinho: { command: "cat ~/labs/studios-zinho.txt", title: "LABO CRÉATIF" },
         stack: { command: "cat /etc/stack.conf", title: "STACK" },
@@ -1042,33 +1022,32 @@ window.PORTFOLIO_CONTENT = {
     },
     cs: {
       title: "C&S Soluções",
-      tagline: "Cabinet d'ingénierie de systèmes & architecture · Brésil · Remote-friendly",
+      tagline: "Cabinet d'ingénierie de systèmes & architecture · São Paulo, BR · Remote-first",
       status: "status: open_for_projects",
-      whatIs: "Ingénierie de systèmes interconnectés sur mesure pour des besoins réels. Sans réinventer la roue : nous comprenons le problème, réutilisons ce qui fonctionne déjà dans votre écosystème et concevons les intégrations et automatisations qui font tout communiquer.",
+      whatIs: "Du logiciel sur mesure, sans détour : nous analysons chaque cas, partons de ce qui fonctionne déjà dans votre activité et concevons des améliorations adaptées à votre réalité.",
       services: [
-        "Automatisation et intégration de bout en bout : relier les outils du quotidien (chatbots, API, tableurs, bases de données, infra) pour supprimer le travail manuel sans créer de logiciel inutile.",
-        "Architecture et développement back-end (API, microservices, BFF et modernisation de systèmes legacy).",
-        "Intégration entre écosystèmes variés (front-ends React/React Native, apps Unity, passerelles de paiement et API tierces).",
-        "Ingénierie des données et data lakes cloud (extraction, modélisation et couches analytiques).",
-        "Observabilité, CI/CD et automatisation d'outillage interne."
+        "Architecture & Ingénierie Back-end : comprendre le problème et bâtir ce qui a du sens — pas la mode du moment. API, microservices, BFF, cloud, données, observabilité et modernisation legacy.",
+        "Systèmes interconnectés & Automatisations : créer des systèmes qui dialoguent et s'alimentent entre eux, en intégrant outils du quotidien et chatbots (Discord, Home Assistant, API, bases et services tiers).",
+        "Self-hosted & Open-source : héberger et intégrer des applications sur infrastructure locale ou dédiée à partir de logiciels libres — en gardant la maîtrise des données et loin des coûts cloud/SaaS croissants.",
+        "Interfaces Web, Mobile & Unity : donner de la visibilité et du contrôle à vos systèmes sur le bon support — Web/PWA, mobile et projets Unity (UI, outils internes, correctifs et intégration directe aux API)."
       ],
-      audience: "Startups et entreprises tech ayant besoin d'ingénierie et d'architecture senior — pour poser des fondations solides, débloquer des intégrations complexes ou renforcer l'équipe sur des livraisons critiques.",
+      audience: "Équipes et entreprises ayant besoin d'ingénierie senior — pour poser des bases solides, débloquer des intégrations, automatiser l'opérationnel ou renforcer des livraisons critiques.",
       partners: [
         {
           id: "clara",
-          name: "Clara Anna",
-          role: "Co-fondatrice",
-          desc: "Responsable du pôle conseil — architecture logicielle, back-end, cloud, données et livraisons techniques (10+ ans de développement)."
+          name: "Clara Anna Miranda",
+          role: "Co-founder",
+          desc: "Pôle conseil — architecture, back-end, cloud, données et livraisons techniques (10+ ans)."
         },
         {
           id: "stella",
           name: "Stella Lourenço Lage",
-          role: "Co-fondatrice",
-          desc: "Gestion de l'entreprise, opérations, relations commerciales et direction créative d'Estúdios Zinho. Programmeuse Unity & UI (7+ ans)."
+          role: "Co-founder",
+          desc: "Gestion, opérations, relations commerciales et direction créative d'Estúdios Zinho. Unity & UI (7+ ans)."
         }
       ],
-      whyUs: "Contact direct avec les personnes qui conçoivent et écrivent le code (sans intermédiaires), priorité aux solutions maintenables sans sur-ingénierie et solide expérience sur des systèmes en production à grande échelle.",
-      statusNote: "En activité — ouvertes aux échanges avec des partenaires, projets sur mesure, conseil en architecture ou missions techniques."
+      whyUs: "Contact direct avec les personnes qui conçoivent et écrivent le code (sans intermédiaires), solutions maintenables sans sur-ingénierie, expérience en production à grande échelle et priorité à l'autonomie et à l'open source.",
+      statusNote: "Ouvertes aux projets sur mesure, missions de conseil en architecture ou renfort technique :"
     },
     caseProduction: {
       title: "En production : back-end à grande échelle, données et jeux live",
@@ -1135,9 +1114,9 @@ window.PORTFOLIO_CONTENT = {
     stella: {
       name: "Stella Lourenço Lage",
       nickname: "",
-      title: "Co-fondatrice @ C&S Soluções | Direction créative @ Estúdios Zinho · Unity & UI (7+ ans)",
-      location: "Brésil · Remote-friendly",
-      languages: "Portugais (Langue maternelle) · Anglais (Professionnel complet)",
+      title: "Co-founder @ C&S Soluções | Direction créative @ Estúdios Zinho · Unity & UI (7+ ans)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Portugais (Langue maternelle) · Anglais (Avancé) · Français (En apprentissage)",
       bio: [
         "Chez C&S Soluções, elle assure la gestion de l'entreprise, les opérations, les relations commerciales et les contrats — tout en portant la direction créative d'Estúdios Zinho. Côté technique, elle développe depuis 7+ ans sous Unity des interfaces de jeu réactives et dynamiques (BitCake Studio, Rogue Snail et Kinship Entertainment).",
         "Expérience en localisation multiculturelle, outillage interne Unity pour automatiser les tâches manuelles, intégration de configurations back-end et optimisation des flux entre art, UI/UX, QA et ingénierie."
@@ -1149,7 +1128,7 @@ window.PORTFOLIO_CONTENT = {
             ref: "HEAD -> stella",
             company: "C&S Soluções",
             period: "Actuel",
-            role: "Co-fondatrice",
+            role: "Co-founder",
             bullets: [
               "Gestion de l'entreprise, opérations, relations commerciales, contrats et direction créative d'Estúdios Zinho."
             ]
@@ -1210,11 +1189,11 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     clara: {
-      name: "Clara Anna",
+      name: "Clara Anna Miranda",
       nickname: "",
-      title: "Co-fondatrice @ C&S Soluções (Conseil) | Ingénieure Back-end Senior & Architecte (10+ ans)",
-      location: "Brésil · Remote-friendly",
-      languages: "Portugais (Langue maternelle) · Anglais (Professionnel complet)",
+      title: "Co-founder @ C&S Soluções (Conseil) | Ingénieure Back-end Senior & Architecte (10+ ans)",
+      location: "São Paulo, BR · Remote-first",
+      languages: "Portugais (Langue maternelle) · Anglais (Avancé) · Français (En apprentissage)",
       bio: [
         "Ingénieure back-end (10+ ans) et développeuse Java en voie de guérison. Je conçois et développe des logiciels qui dialoguent avec un peu de tout — des front-ends React/React Native et apps Unity aux data lakes et services tiers — en veillant à ce que tout reste debout en production.",
         "Aujourd'hui je dirige le pôle conseil de C&S Soluções (développement et architecture sur mesure), tout en construisant Estúdios Zinho en parallèle avec Stella et en maintenant des services self-hosted sur mon homelab."
@@ -1226,7 +1205,7 @@ window.PORTFOLIO_CONTENT = {
             ref: "HEAD -> clara",
             company: "C&S Soluções",
             period: "Actuel",
-            role: "Co-fondatrice",
+            role: "Co-founder",
             bullets: [
               "Direction du pôle conseil : architecture logicielle et développement sur mesure pour clients (back-end, cloud, intégrations et données)."
             ]
@@ -1293,7 +1272,7 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     projects: {
-      totalLine: "total 6 dépôts · cliquez pour afficher le contexte technique",
+      totalLine: "total 4 dépôts · cliquez pour afficher le contexte technique",
       items: [
         {
           id: "health-tracker",
@@ -1334,26 +1313,6 @@ window.PORTFOLIO_CONTENT = {
           tags: ["TypeScript", "Fastify", "JSON Schema"],
           summary: "Outil local pour rechercher, télécharger et organiser des tablatures Guitar Pro (.gp*) intégré à TuxGuitar.",
           techContext: "TypeScript/Fastify, scraping parallèle multi-fournisseurs (Promise.allSettled), contrats JSON Schema et protection path traversal."
-        },
-        {
-          id: "vehicles-api",
-          name: "vehicles-api",
-          perms: "drwxr-xr-x",
-          category: "java / résilience",
-          repo: "https://github.com/lennontsky/vehicles-api",
-          tags: ["Java 17", "Spring Boot 3", "Flyway", "OpenAPI", "Docker"],
-          summary: "API REST Java 17 / Spring Boot 3 de gestion de véhicules avec résilience sur API externe.",
-          techContext: "Migrations Flyway, fallback automatique, OpenAPI/Swagger, image Docker non-root et tests unitaires en couches."
-        },
-        {
-          id: "joguinhos-em-tudo",
-          name: "joguinhos-em-tudo",
-          perms: "drwxr-xr-x",
-          category: "open-source",
-          repo: "https://github.com/lennontsky/joguinhos-em-tudo",
-          tags: ["Python", "C#", "Open Source"],
-          summary: "Projet open source de mini-jeux en Python et C# avec contributions de la communauté.",
-          techContext: ""
         }
       ],
       privateNote: "Une grande partie de notre travail en production (microservices à grande échelle, AWS/GCP, Kafka, Datadog, BigQuery et intégrations/UI Unity) réside dans des dépôts privés."
@@ -1362,24 +1321,32 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "phase initiale de conception",
-      text: "Branche créative indépendante dédiée aux jeux originaux. Un espace propre pour explorer game design, mécaniques et prototypes en toute liberté technique et créative, hors contraintes de conseil. Périmètre, genre et premier projet encore en cours de définition."
+      text: "Branche créative indépendante dédiée aux jeux originaux. Un espace propre pour explorer game design, mécaniques et prototypes en toute liberté technique et créative, hors contraintes de conseil. Art humain, fait pour les humains."
     },
     stack: [
       {
         category: "Langages",
-        items: ["Java", "Kotlin", "C#", "TypeScript/Node.js", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
-        category: "Back-end, Unity & UI",
-        items: ["Spring Boot", "Fastify", "Microservices", "BFF", "DDD", "REST/OpenAPI", "Kafka", "Unity", "UI Engineering", "Outils internes Unity", "Localisation"]
+        category: "Back-end & Architecture",
+        items: ["Node.js", "Spring Boot", "Fastify", "Microservices", "BFF", "REST/OpenAPI", "Kafka", "DDD"]
       },
       {
-        category: "Cloud & Infra",
-        items: ["AWS", "GCP", "Docker", "Kubernetes", "GitHub Actions (CI/CD)", "Linux/Self-hosting"]
+        category: "Web, Mobile & Unity",
+        items: ["Unity", "UI réactive", "Outils internes Unity", "Localisation", "React", "React Native", "PWA"]
+      },
+      {
+        category: "Cloud & Self-hosted",
+        items: ["AWS", "GCP", "Linux", "Self-hosting", "Docker", "Kubernetes", "GitHub Actions"]
       },
       {
         category: "Données & Observabilité",
-        items: ["PostgreSQL", "MySQL", "BigQuery", "Drizzle ORM", "Flyway", "Datadog", "CloudWatch"]
+        items: ["PostgreSQL", "MySQL", "BigQuery", "Data Lakes", "Datadog", "CloudWatch"]
+      },
+      {
+        category: "Automatisations & Intégrations",
+        items: ["Chatbots / Discord", "Home Assistant", "API & Webhooks", "OCR local", "Open-source"]
       }
     ],
     contact: {
@@ -1394,8 +1361,8 @@ window.PORTFOLIO_CONTENT = {
         ["help", "Affiche cette aide et les raccourcis clavier"],
         ["cs", "Retour en haut / C&S Soluções (alias : home)"],
         ["cases", "Cas d'architecture et production (alias : case, homelab)"],
-        ["clara", "Profil Clara Anna — Co-fondatrice (alias : whoami, exp)"],
-        ["stella", "Profil Stella Lourenço Lage — Co-fondatrice"],
+        ["clara", "Profil Clara Anna Miranda — Co-founder (alias : man clara, whoami, exp)"],
+        ["stella", "Profil Stella Lourenço Lage — Co-founder (alias : man stella)"],
         ["labs", "Open source et dépôts publics (alias : projects, ls, ls -la, tree)"],
         ["open <repo>", "Ouvre et cible un projet (alias : cat <repo>)"],
         ["zinho", "Affiche la note Estúdios Zinho"],

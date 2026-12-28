@@ -29,9 +29,11 @@
     "homelab",
     "cat ./cases/homelab.txt",
     "clara",
+    "man clara",
     "whoami --clara",
     "whoami",
     "stella",
+    "man stella",
     "whoami --stella",
     "exp",
     "experience",
@@ -267,12 +269,13 @@
       runCase(trimmed);
       return;
     }
-    if (normalized === "stella" || normalized === "whoami --stella") {
+    if (normalized === "stella" || normalized === "whoami --stella" || normalized === "man stella") {
       runPartner(trimmed, "stella");
       return;
     }
     if (
       normalized === "clara" ||
+      normalized === "man clara" ||
       normalized === "whoami" ||
       normalized === "whoami --clara" ||
       normalized === "exp" ||

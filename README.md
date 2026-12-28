@@ -4,9 +4,9 @@ Página institucional da **C&S Soluções** com estética de terminal Unix / TUI
 
 1. **C&S Soluções** (`man cs-solucoes`) — foco principal da página
 2. **Cases** (`cat ./cases/*.txt`) — Case 01 (`homelab.txt` em ASCII puro) + Case 02 (`producao.txt`)
-3. **Clara Anna — Co-fundadora** (`whoami --clara` + `git log` completo)
-4. **Stella Lourenço Lage — Co-fundadora** (`whoami --stella` + `git log` completo)
-5. **Open-source & Labs** (`ls -la ~/labs`) — 6 repositórios públicos + bloco discreto do **Estúdios Zinho** (`status: tbd`)
+3. **Clara Anna Miranda — Co-founder** (`whoami --clara` + `git log` completo)
+4. **Stella Lourenço Lage — Co-founder** (`whoami --stella` + `git log` completo)
+5. **Open-source & Labs** (`ls -la ~/labs`) — 4 repositórios públicos + bloco discreto do **Estúdios Zinho** (`status: tbd`)
 6. **Stack** (`cat /etc/stack.conf`) — stack combinada da consultoria
 7. **Contato** (`cat ~/.contact`) — canais institucionais
 
