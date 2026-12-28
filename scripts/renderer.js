@@ -103,6 +103,10 @@
     document.getElementById("terminal-input").placeholder = c.ui.promptHint;
     document.getElementById("terminal-clear-btn").textContent = c.ui.clearDrawer;
     document.getElementById("terminal-close-btn").textContent = c.ui.closeDrawer;
+    const sparkleBtn = document.getElementById("terminal-sparkle-btn");
+    if (sparkleBtn && c.ui.sparkleToggleLabel) {
+      sparkleBtn.setAttribute("aria-label", c.ui.sparkleToggleLabel);
+    }
   }
 
   function renderRainbowAscii(text) {
@@ -150,8 +154,8 @@
 
       <div class="ascii-wrap">
         <h1 class="sr-only">${escapeHtml(c.cs.title)} — ${escapeHtml(c.cs.tagline)}</h1>
-        <pre class="ascii-banner ascii-desktop" aria-hidden="true">${renderRainbowAscii(meta.asciiDesktop)}</pre>
-        <pre class="ascii-banner ascii-mobile" aria-hidden="true">${renderRainbowAscii(meta.asciiMobile)}</pre>
+        <pre class="ascii-banner ascii-desktop" data-sparkle-trigger="true" title="✦ sparkle" aria-hidden="true">${renderRainbowAscii(meta.asciiDesktop)}</pre>
+        <pre class="ascii-banner ascii-mobile" data-sparkle-trigger="true" title="✦ sparkle" aria-hidden="true">${renderRainbowAscii(meta.asciiMobile)}</pre>
       </div>
 
       <div class="cs-box">
@@ -495,6 +499,16 @@
       })
       .join("");
 
+    const zinhoPhoto = getMeta().photos && getMeta().photos.zinho;
+    const zinhoPhotoHtml = zinhoPhoto
+      ? `
+          <figure class="zinho-mascot" title="${escapeHtml(c.zinho.mascotAlt || zinhoPhoto.caption)}">
+            <img class="zinho-mascot-img" src="${escapeHtml(zinhoPhoto.src)}" alt="${escapeHtml(c.zinho.mascotAlt || zinhoPhoto.caption)}" loading="lazy">
+            <figcaption class="zinho-mascot-caption">${escapeHtml(zinhoPhoto.caption)}</figcaption>
+          </figure>
+      `
+      : "";
+
     section.innerHTML = `
       <div class="section-bar">
         <h2 class="section-cmd" id="heading-labs">
@@ -527,7 +541,10 @@
             <span class="status-badge is-tbd">${escapeHtml(c.zinho.status)} · ${escapeHtml(c.zinho.statusLabel)}</span>
           </div>
           <div class="tui-box-body">
-            <p class="zinho-text">${escapeHtml(c.zinho.text)}</p>
+            <div class="zinho-body-row">
+              <p class="zinho-text">${escapeHtml(c.zinho.text)}</p>
+              ${zinhoPhotoHtml}
+            </div>
           </div>
         </div>
       </div>

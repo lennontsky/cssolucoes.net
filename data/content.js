@@ -83,6 +83,10 @@ window.PORTFOLIO_CONTENT = {
         caption: "clara.jpg",
         alt: "Clara Anna Miranda",
         position: "50% 24%"
+      },
+      zinho: {
+        src: "assets/paozinho.jpg",
+        caption: "CEO Pãozinho"
       }
     }
   },
@@ -110,6 +114,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "digite 'help' ou pressione '/'",
       clearDrawer: "limpar",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Alternar modo sparkle",
       backToTop: "topo",
       footerNote: "cs@solucoes · HTML/CSS/JS puro · GitHub Pages",
       madeInBrazil: "Feito no Brasil",
@@ -452,12 +457,13 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "em fase inicial de concepção",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Frente criativa independente voltada para o desenvolvimento de jogos autorais. Um espaço próprio para explorar game design, mecânicas e protótipos com liberdade técnica e criativa, fora da lógica de consultoria. Arte humana, feita para humanos."
     },
     stack: [
       {
         category: "Linguagens",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Arquitetura",
@@ -518,7 +524,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "uso: open <projeto>. Use 'projects' para ver os nomes.",
       langSwitched: "Idioma alterado para PT-BR.",
       invalidLang: "uso: lang | lang pt | lang en | lang fr",
-      openedProject: "Aberto {name} → {url}"
+      openedProject: "Aberto {name} → {url}",
+      sparkleOn: "✦ modo sparkle ativado — mova o mouse ou clique pela página. (digite 'sparkle' de novo para desligar)",
+      sparkleOff: "modo sparkle desativado."
     }
   },
 
@@ -545,6 +553,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "type 'help' or press '/'",
       clearDrawer: "clear",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Toggle sparkle mode",
       backToTop: "top",
       footerNote: "cs@solucoes · plain HTML/CSS/JS · GitHub Pages",
       madeInBrazil: "Made in Brazil",
@@ -887,12 +896,13 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "early conception stage",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Independent creative branch focused on original games. A space of our own to explore game design, mechanics, and prototypes with technical and creative freedom, outside consultancy constraints. Human art, made for humans."
     },
     stack: [
       {
         category: "Languages",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Architecture",
@@ -953,7 +963,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "usage: open <project>. Try 'projects' to see valid names.",
       langSwitched: "Language set to EN.",
       invalidLang: "usage: lang | lang pt | lang en | lang fr",
-      openedProject: "Opened {name} → {url}"
+      openedProject: "Opened {name} → {url}",
+      sparkleOn: "✦ sparkle mode enabled — move the mouse or click around the page. (type 'sparkle' again to turn off)",
+      sparkleOff: "sparkle mode disabled."
     }
   },
 
@@ -980,6 +992,7 @@ window.PORTFOLIO_CONTENT = {
       promptHint: "tapez 'help' ou appuyez sur '/'",
       clearDrawer: "effacer",
       closeDrawer: "esc",
+      sparkleToggleLabel: "Activer ou désactiver le mode sparkle",
       backToTop: "haut",
       footerNote: "cs@solucoes · HTML/CSS/JS pur · GitHub Pages",
       madeInBrazil: "Fait au Brésil",
@@ -1321,12 +1334,13 @@ window.PORTFOLIO_CONTENT = {
       title: "Estúdios Zinho",
       status: "status: tbd",
       statusLabel: "phase initiale de conception",
+      mascotAlt: "CEO Pãozinho — Estúdios Zinho",
       text: "Branche créative indépendante dédiée aux jeux originaux. Un espace propre pour explorer game design, mécaniques et prototypes en toute liberté technique et créative, hors contraintes de conseil. Art humain, fait pour les humains."
     },
     stack: [
       {
         category: "Langages",
-        items: ["Java", "Kotlin", "C#", "TypeScript", "Python", "SQL", "Bash"]
+        items: ["Java", "Kotlin", "C#", "C/C++", "TypeScript", "Python", "SQL", "Bash"]
       },
       {
         category: "Back-end & Architecture",
@@ -1387,7 +1401,9 @@ window.PORTFOLIO_CONTENT = {
       missingProjectArg: "usage : open <projet>. Essayez 'projects' pour voir les noms.",
       langSwitched: "Langue définie sur FR.",
       invalidLang: "usage : lang | lang pt | lang en | lang fr",
-      openedProject: "Ouvert : {name} → {url}"
+      openedProject: "Ouvert : {name} → {url}",
+      sparkleOn: "✦ mode sparkle activé — bougez la souris ou cliquez sur la page. (tapez 'sparkle' à nouveau pour désactiver)",
+      sparkleOff: "mode sparkle désactivé."
     }
   }
 };
